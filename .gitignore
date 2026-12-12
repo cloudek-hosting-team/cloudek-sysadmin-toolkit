@@ -1,0 +1,21 @@
+# Reports and exports can identify customers. Never commit them.
+*.csv
+*.xlsx
+*.json.bak
+*_Fleet_*
+MfaRegistration_*
+Stale*_*.csv
+*.log
+*.zip
+
+# Azure Functions local settings and secrets
+local.settings.json
+.env
+*.pfx
+*.pem
+*.key
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
