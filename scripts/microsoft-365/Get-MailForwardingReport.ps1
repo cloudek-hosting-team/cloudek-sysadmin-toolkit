@@ -35,6 +35,9 @@ function Format-Row($Mailbox, [string]$Source, [string]$Target, [string]$Status)
 
 $mailboxes = @(Get-EXOMailbox -ResultSize Unlimited -Properties ForwardingAddress, ForwardingSmtpAddress)
 if ($MaxMailboxes -gt 0) { $mailboxes = @($mailboxes | Select-Object -First $MaxMailboxes) }
+# Say how much was read, so an empty report cannot be mistaken for a clean one.
+if ($mailboxes.Count) { Write-Host "Checking $($mailboxes.Count) mailbox(es)." }
+else { Write-Warning 'No mailboxes were returned, so nothing was checked. Check your role and the tenant you signed in to.' }
 
 foreach ($mailbox in $mailboxes) {
     $id = $mailbox.UserPrincipalName
