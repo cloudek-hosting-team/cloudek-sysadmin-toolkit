@@ -100,6 +100,14 @@ Describe 'Get-MailForwardingReport' {
     }
 }
 
+Describe 'Get-MailForwardingReport with no mailboxes' {
+    It 'warns that nothing was checked' {
+        Mock Get-EXOMailbox { }
+        $output = & "$root/microsoft-365/Get-MailForwardingReport.ps1" 3>&1
+        "$output" | Should -BeLike '*nothing was checked*'
+    }
+}
+
 Describe 'Windows Server checks' {
     It 'flags SMB1' {
         Mock Get-SmbServerConfiguration { [pscustomobject]@{ EnableSMB1Protocol = $true; RequireSecuritySignature = $true; EncryptData = $false } }
