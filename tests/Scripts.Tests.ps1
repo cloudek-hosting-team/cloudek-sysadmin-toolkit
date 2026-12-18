@@ -14,35 +14,7 @@ BeforeAll {
     Mock Import-Module { }
 }
 
-Describe 'Get-AdRecoveryReadiness' {
-    BeforeAll {
-        Mock Get-ADForest { [pscustomobject]@{ ForestMode = 'Windows2016Forest'; SchemaMaster = 'dc1'; DomainNamingMaster = 'dc1' } }
-        Mock Get-ADDomain { [pscustomobject]@{ DomainMode = 'Windows2016Domain'; PDCEmulator = 'dc1'; RIDMaster = 'dc1'; InfrastructureMaster = 'dc1' } }
-        Mock Get-ADDomainController { [pscustomobject]@{ HostName = 'dc1'; Site = 'A'; IsGlobalCatalog = $true; IsReadOnly = $false; OperatingSystem = 'Server' } }
-        Mock Get-ADUser { [pscustomobject]@{ PasswordLastSet = (Get-Date).AddDays(-400) } }
-        Mock Get-ADOptionalFeature { [pscustomobject]@{ EnabledScopes = @() } }
-        Mock Get-ADRootDSE { [pscustomobject]@{ configurationNamingContext = 'CN=Configuration,DC=example,DC=test' } }
-        Mock Get-ADObject { [pscustomobject]@{ tombstoneLifetime = 180 } }
-        $script:result = & "$root/active-directory/Get-AdRecoveryReadiness.ps1"
-    }
-    It 'flags an old krbtgt password, a single domain controller and no Recycle Bin' {
-        ($result | Where-Object Check -eq 'krbtgt password age (days)').Status | Should -Be 'REVIEW'
-        ($result | Where-Object Check -eq 'Writable domain controllers').Status | Should -Be 'REVIEW'
-        ($result | Where-Object Check -eq 'AD Recycle Bin enabled').Status | Should -Be 'REVIEW'
-    }
-}
-
-Describe 'Get-SpnServiceAccounts' {
-    It 'lists findings and skips krbtgt' {
-        Mock Get-ADUser {
-            [pscustomobject]@{ SamAccountName = 'krbtgt' }
-            [pscustomobject]@{ SamAccountName = 'svc'; Enabled = $true; PasswordLastSet = (Get-Date).AddDays(-900); 'msDS-SupportedEncryptionTypes' = 4; adminCount = 1; ServicePrincipalName = @('http/a') }
-        }
-        $result = @(& "$root/active-directory/Get-SpnServiceAccounts.ps1")
-        $result.Count | Should -Be 1
-        $result[0].Findings | Should -Be 'old password; AES not configured; privileged (adminCount=1)'
-    }
-}
+# Active Directory scripts are tested in ActiveDirectory.Tests.ps1.
 
 Describe 'Get-AppCredentialExpiry' {
     It 'returns expired and expiring credentials only' {
