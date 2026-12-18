@@ -47,13 +47,13 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/../common/AdToolkit.Common.ps1"
 Import-Module ActiveDirectory
 
-$ports = [ordered]@{ 53 = 'DNS'; 88 = 'Kerberos'; 135 = 'RPC endpoint mapper'; 389 = 'LDAP'; 445 = 'SMB'; 464 = 'Kerberos password change'; 636 = 'LDAPS'; 3268 = 'Global Catalog'; 3269 = 'Global Catalog over TLS'; 9389 = 'AD Web Services' }
+$ports = @{ 53 = 'DNS'; 88 = 'Kerberos'; 135 = 'RPC endpoint mapper'; 389 = 'LDAP'; 445 = 'SMB'; 464 = 'Kerberos password change'; 636 = 'LDAPS'; 3268 = 'Global Catalog'; 3269 = 'Global Catalog over TLS'; 9389 = 'AD Web Services' }
 $splat = Get-AdServerSplat -Server $Server
 $gcNames = @()
 try { $gcNames = @(Get-ADDomainController -Filter { IsGlobalCatalog -eq $true } @splat | ForEach-Object { $_.HostName }) } catch { Write-Verbose 'GC list unknown' }
 
 $results = foreach ($dc in (Get-AdDomainControllerName -ComputerName $ComputerName -Server $Server)) {
-    foreach ($port in $ports.Keys) {
+    foreach ($port in ($ports.Keys | Sort-Object)) {
         $isGc = $gcNames -contains $dc
         if ($port -in 3268, 3269 -and -not $isGc) { continue }
         $open = Test-AdTcpPort -ComputerName $dc -Port $port -TimeoutMilliseconds $TimeoutMilliseconds

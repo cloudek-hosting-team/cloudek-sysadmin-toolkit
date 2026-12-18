@@ -84,7 +84,7 @@ try {
     $ridManager = Get-ADObject -Identity "CN=RID Manager$,CN=System,$($domain.DistinguishedName)" -Properties rIDAvailablePool @splat
     $pool = [int64]$ridManager.rIDAvailablePool
     $total = [int64]($pool -shr 32)
-    $issued = [int64]($pool -band 0xFFFFFFFF)
+    $issued = [int64]($pool -band 4294967295)
     $leftPercent = if ($total -gt 0) { [math]::Round((($total - $issued) / $total) * 100, 2) } else { 0 }
     $status = if ($leftPercent -lt 5) { 'CRITICAL' } elseif ($leftPercent -lt 20) { 'WARN' } else { 'OK' }
     $results.Add((Write-AdFinding -Area $area -Check 'RID pool remaining' -Target $domain.DNSRoot -Status $status -Detail "$issued of $total RIDs issued ($leftPercent% left)" -Fix $(if ($status -ne 'OK') { 'Find what creates so many objects; read Microsoft''s "Managing RID issuance" guidance before unlocking the 31st RID bit.' } else { '' })))

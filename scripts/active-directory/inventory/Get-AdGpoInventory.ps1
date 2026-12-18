@@ -66,7 +66,7 @@ $results = foreach ($gpo in $gpos) {
     $guid = "$($gpo.Name)".ToUpperInvariant()
     $flags = [int](Get-AdValue $gpo 'flags')
     $version = [int](Get-AdValue $gpo 'versionNumber')
-    $gpoLinks = if ($links.ContainsKey($guid)) { @($links[$guid]) } else { @() }
+    $gpoLinks = @(if ($links.ContainsKey($guid)) { $links[$guid] })
     $sysvolVersion = $null
     if (-not $SkipSysvol) {
         try {
