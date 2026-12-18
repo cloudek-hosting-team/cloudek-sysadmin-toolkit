@@ -78,8 +78,16 @@ $probe = {
     param([int]$Days)
     $cv = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
     $hotfixes = @(Get-CimInstance -ClassName Win32_QuickFixEngineering | ForEach-Object {
+            # InstalledOn can be a DateTime or a US-format string (M/d/yyyy), depending on the provider.
             $installed = $null
-            if ($_.InstalledOn) { $installed = [datetime]$_.InstalledOn }
+            $raw = $_.InstalledOn
+            if ($raw -is [datetime]) { $installed = $raw }
+            elseif ($raw) {
+                $parsed = [datetime]::MinValue
+                foreach ($culture in [Globalization.CultureInfo]::InvariantCulture, [Globalization.CultureInfo]::CurrentCulture) {
+                    if ([datetime]::TryParse([string]$raw, $culture, [Globalization.DateTimeStyles]::None, [ref]$parsed)) { $installed = $parsed; break }
+                }
+            }
             [pscustomobject]@{ KB = $_.HotFixID; InstalledOn = $installed; Description = $_.Description }
         })
     $history = $null

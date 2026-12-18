@@ -49,7 +49,7 @@
     settings at the next refresh; secedit shows the effective local database. For the full Microsoft baselines use
     the Security Compliance Toolkit (Policy Analyzer).
     The exported file can include account names in user rights; the baseline JSON is not secret but do not publish it.
-    Tested: parsed and linted on macOS and tested with stubbed data. Not tested on Windows yet.
+    Tested: parsed and linted on macOS. Not tested on Windows yet.
 #>
 [CmdletBinding()]
 param(

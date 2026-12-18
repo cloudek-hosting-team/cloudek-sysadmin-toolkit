@@ -37,7 +37,7 @@
     Rights: any user can read the Uninstall keys; Get-WindowsFeature needs administrator rights and the
     ServerManager module (Windows Server only). On a client OS the feature rows show UNKNOWN.
     Per-user installs (HKCU) are not included.
-    .NET Framework 4.5.2, 4.6 and 4.6.1 support ended on 26 April 2022 per Microsoft's .NET Framework
+    Support for .NET Framework 4.5.2, 4.6 and 4.6.1 ended on 26 April 2022 per Microsoft's .NET Framework
     lifecycle announcement (not re-verified on Microsoft Learn for this release).
     Tested: parsed and linted on macOS. Not tested on Windows yet.
 #>

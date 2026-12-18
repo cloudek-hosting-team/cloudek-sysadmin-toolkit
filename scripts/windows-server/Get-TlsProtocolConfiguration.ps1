@@ -8,7 +8,7 @@
     the .NET Framework strong-crypto settings and the enabled cipher suites:
       CRITICAL  SSL 2.0 or SSL 3.0 enabled, or TLS 1.2 explicitly disabled
       WARN      TLS 1.0 or TLS 1.1 enabled or left at the OS default (older Windows Server versions keep them on);
-                .NET SchUseStrongCrypto / SystemDefaultTlsVersions not set to 1;
+                the .NET values SchUseStrongCrypto / SystemDefaultTlsVersions not set to 1;
                 cipher suites with RC4, 3DES, DES, NULL, EXPORT or MD5
       OK        anything else
     "Not set" means Windows uses its built-in default for that OS version.
