@@ -99,7 +99,7 @@ Get-Help .\scripts\windows-server\Get-ServerEndOfSupport.ps1 -Full
 Each script's help (`Get-Help`) lists the module and permissions it needs: Microsoft Graph or Exchange Online modules for Microsoft 365, RSAT for Active Directory.
 
 ### Or install the module (PowerShell Gallery)
-Status: the module and its release workflow are ready; it appears on the Gallery with the first release.
+Live on the PowerShell Gallery: https://www.powershellgallery.com/packages/CloudekSysadminToolkit
 ```powershell
 Install-Module CloudekSysadminToolkit -Scope CurrentUser
 Get-CloudekScript -Area dns-email            # list scripts with a one-line summary
