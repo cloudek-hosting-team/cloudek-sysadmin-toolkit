@@ -85,7 +85,7 @@ $rows = foreach ($nsg in @(Get-AzNetworkSecurityGroup)) {
         $openSources = @($sources | Where-Object { $internet -contains $_ })
         if ($openSources.Count -eq 0) { continue }
         $ports = @($rule.DestinationPortRange | Where-Object { $_ })
-        $hits = Get-SensitiveHit -Range $ports -Ports $SensitivePort
+        $hits = @(Get-SensitiveHit -Range $ports -Ports $SensitivePort)
         $status = if ($hits.Count -gt 0) { 'CRITICAL' } else { 'WARN' }
         [pscustomobject]@{
             ResourceGroup = $nsg.ResourceGroupName
