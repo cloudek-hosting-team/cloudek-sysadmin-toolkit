@@ -48,7 +48,7 @@ $lifecycle = @(
     @{ Match = 'Windows Server 2016';          Name = 'Windows Server 2016';           End = [datetime]'2027-01-12' }
     @{ Match = 'Windows Server 2019';          Name = 'Windows Server 2019';           End = [datetime]'2029-01-09' }
     @{ Match = 'Windows Server 2022';          Name = 'Windows Server 2022';           End = [datetime]'2031-10-14' }
-    @{ Match = 'Windows Server 2025';          Name = 'Windows Server 2025';           End = [datetime]'2034-10-14' }
+    @{ Match = 'Windows Server 2025';          Name = 'Windows Server 2025';           End = [datetime]'2034-11-14' }
 )
 
 if ($ListPath) {

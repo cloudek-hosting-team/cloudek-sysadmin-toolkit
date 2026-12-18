@@ -1,27 +1,41 @@
 # Cloudek Sysadmin Toolkit
 
 **Free, read-only PowerShell scripts and guides for Microsoft 365, Azure, Active Directory and Windows Server admins.**
-Built by the engineers at [Cloudek](https://www.cloudekhosting.com), a remote Microsoft 365, Azure and Windows Server engineering team.
+Built by the engineers at [Cloudek Hosting](https://www.cloudekhosting.com), a remote Microsoft 365, Azure and Windows Server engineering team.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE.svg)
 ![Read-only](https://img.shields.io/badge/scripts-read--only-brightgreen.svg)
 [![Checks](https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit/actions/workflows/lint.yml/badge.svg)](https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit/actions/workflows/lint.yml)
 
-Every script here **only reads**. Nothing is disabled, deleted or changed. You can point it at an environment, get a report, and decide what to do.
+**160+ scripts.** Every script reads by default: nothing is disabled, deleted or changed unless you ask. Two scripts can make a change when you add a switch, and both support `-WhatIf`: `Restore-AdDeletedObject.ps1 -Restore` and `Test-IisConfigDrift.ps1 -CreateBackup`. Most scripts give each finding an OK, WARN or CRITICAL verdict with a short fix hint, and can write `-CsvPath` and `-HtmlReport` files.
 
 ## Start with your problem
 | If you are asking | Run |
 |---|---|
 | Could someone be reading our mail? | [`Get-MailForwardingReport.ps1`](scripts/microsoft-365/Get-MailForwardingReport.ps1) |
 | Why did that integration suddenly stop? | [`Get-AppCredentialExpiry.ps1`](scripts/microsoft-365/Get-AppCredentialExpiry.ps1) |
-| Are we ready if Active Directory is attacked? | [`Get-AdRecoveryReadiness.ps1`](scripts/active-directory/Get-AdRecoveryReadiness.ps1) |
+| Are we ready if Active Directory is attacked? | [`Get-AdRecoveryReadiness.ps1`](scripts/active-directory/recovery/Get-AdRecoveryReadiness.ps1) |
 | Who still has access that should not? | [`Get-GuestAccountReport.ps1`](scripts/microsoft-365/Get-GuestAccountReport.ps1), [`Get-LocalAdministrators.ps1`](scripts/windows-server/Get-LocalAdministrators.ps1) |
+| How healthy is Active Directory overall? | [`Invoke-AdHealthCheck.ps1`](scripts/active-directory/Invoke-AdHealthCheck.ps1) (one HTML report) |
 | What needs upgrading before support ends? | [`Get-ServerEndOfSupport.ps1`](scripts/windows-server/Get-ServerEndOfSupport.ps1) |
 
 ## What is inside
 
-### Windows Server
+| Area | Scripts | Full list |
+|---|---|---|
+| Active Directory: health, security, best practice, inventory, troubleshooting, upgrade, recovery | 69 | [scripts/active-directory](scripts/active-directory/README.md) |
+| Microsoft 365: Entra ID, Exchange Online, Teams, SharePoint, Intune | 37 | [scripts/microsoft-365](scripts/microsoft-365/README.md) |
+| Windows Server: health, patching, upgrade, security, backup | 29 | [scripts/windows-server](scripts/windows-server/README.md) |
+| IIS: app pools, logs, TLS bindings, config drift | 6 | [scripts/iis](scripts/iis/README.md) |
+| Azure: inventory, cost, backup, network and security | 24 | [scripts/azure](scripts/azure/README.md) |
+| DNS, email and TLS | 3 | below |
+
+Looking for checks for critical, actively exploited CVEs? See [critical-cve-checks](https://github.com/cloudek-hosting-team/critical-cve-checks).
+
+A few highlights from each area:
+
+### Windows Server (more in [scripts/windows-server](scripts/windows-server/README.md))
 | Script | What it answers |
 |---|---|
 | [`Get-ServerEndOfSupport.ps1`](scripts/windows-server/Get-ServerEndOfSupport.ps1) | Which servers are out of support or about to be? (Server 2016 ends 12 Jan 2027) |
@@ -31,21 +45,21 @@ Every script here **only reads**. Nothing is disabled, deleted or changed. You c
 | [`Get-LocalAdministrators.ps1`](scripts/windows-server/Get-LocalAdministrators.ps1) | Who is a local administrator on each server? |
 | [`Get-DiskSpaceReport.ps1`](scripts/windows-server/Get-DiskSpaceReport.ps1) | Which disks are running out of space? |
 
-### IIS
+### IIS (more in [scripts/iis](scripts/iis/README.md))
 | Script | What it answers |
 |---|---|
 | [`Get-IisSiteInventory.ps1`](scripts/iis/Get-IisSiteInventory.ps1) | Sites, bindings, app pools and their identities |
 | [nemesiis-exposure-check](https://github.com/cloudek-hosting-team/nemesiis-exposure-check) | Exposed to NemesIIS (CVE-2026-142748) or CVE-2026-105519? |
 
-### Active Directory (on-premises)
+### Active Directory (more in [scripts/active-directory](scripts/active-directory/README.md))
 | Script | What it answers |
 |---|---|
-| [`Get-StaleAdAccounts.ps1`](scripts/active-directory/Get-StaleAdAccounts.ps1) | Enabled users and computers that have not signed in for N days |
-| [`Get-PrivilegedGroupMembers.ps1`](scripts/active-directory/Get-PrivilegedGroupMembers.ps1) | Who is in Domain Admins and other privileged groups? |
-| [`Get-AdRecoveryReadiness.ps1`](scripts/active-directory/Get-AdRecoveryReadiness.ps1) | What should be written down before a forest recovery? |
-| [`Get-SpnServiceAccounts.ps1`](scripts/active-directory/Get-SpnServiceAccounts.ps1) | Which service accounts are exposed to Kerberoasting? |
+| [`Get-StaleAdAccounts.ps1`](scripts/active-directory/security/Get-StaleAdAccounts.ps1) | Enabled users and computers that have not signed in for N days |
+| [`Get-PrivilegedGroupMembers.ps1`](scripts/active-directory/security/Get-PrivilegedGroupMembers.ps1) | Who is in Domain Admins and other privileged groups? |
+| [`Get-AdRecoveryReadiness.ps1`](scripts/active-directory/recovery/Get-AdRecoveryReadiness.ps1) | What should be written down before a forest recovery? |
+| [`Get-SpnServiceAccounts.ps1`](scripts/active-directory/security/Get-SpnServiceAccounts.ps1) | Which service accounts are exposed to Kerberoasting? |
 
-### Microsoft 365 (Microsoft Graph)
+### Microsoft 365 (more in [scripts/microsoft-365](scripts/microsoft-365/README.md))
 | Script | What it answers |
 |---|---|
 | [`Get-MfaRegistrationReport.ps1`](scripts/microsoft-365/Get-MfaRegistrationReport.ps1) | Who has not registered MFA, and are any admins among them? |
@@ -55,6 +69,9 @@ Every script here **only reads**. Nothing is disabled, deleted or changed. You c
 | [`Get-GuestAccountReport.ps1`](scripts/microsoft-365/Get-GuestAccountReport.ps1) | Which guests never accepted or stopped signing in? |
 | [`Get-AppCredentialExpiry.ps1`](scripts/microsoft-365/Get-AppCredentialExpiry.ps1) | Which app secrets and certificates are about to expire? |
 | [`Get-MailForwardingReport.ps1`](scripts/microsoft-365/Get-MailForwardingReport.ps1) | Which mailboxes or rules forward mail? |
+
+### Azure (full list in [scripts/azure](scripts/azure/README.md))
+Read-only reports with the Reader role: resource inventory and tags, orphaned resources, cost by resource group, VMs without backup, NSG rules open to the internet, storage and Key Vault settings, Defender secure score and more.
 
 ### DNS, email and TLS
 | Script | What it answers |
