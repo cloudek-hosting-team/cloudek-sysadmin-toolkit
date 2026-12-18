@@ -153,7 +153,7 @@ $rows = foreach ($policy in $policies) {
     if (@($conditions.UserRiskLevels).Count) { $depends += 'user risk' }
     if ($conditions.Devices -and $conditions.Devices.DeviceFilter -and $conditions.Devices.DeviceFilter.Rule) { $depends += 'device filter' }
 
-    $grant = if ($policy.GrantControls) { @($policy.GrantControls.BuiltInControls) } else { @() }
+    $grant = @(if ($policy.GrantControls) { $policy.GrantControls.BuiltInControls })
     $strength = if ($policy.GrantControls -and $policy.GrantControls.AuthenticationStrength) { $policy.GrantControls.AuthenticationStrength.DisplayName } else { $null }
     $controls = @($grant) + @($(if ($strength) { "strength: $strength" })) | Where-Object { $_ }
     if (-not @($controls).Count) { $controls = @('session controls only') }

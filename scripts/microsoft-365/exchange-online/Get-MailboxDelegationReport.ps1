@@ -60,8 +60,8 @@ $ErrorActionPreference = 'Stop'
 try { Import-Module ExchangeOnlineManagement } catch { throw 'Install the module first: Install-Module ExchangeOnlineManagement -Scope CurrentUser' }
 if (-not (Get-ConnectionInformation | Where-Object { $_.State -eq 'Connected' })) { Connect-ExchangeOnline -ShowBanner:$false }
 
-$mailboxes = if ($Mailbox) { @($Mailbox | ForEach-Object { Get-EXOMailbox -Identity $_ -Properties GrantSendOnBehalfTo }) }
-    else { @(Get-EXOMailbox -ResultSize Unlimited -RecipientTypeDetails UserMailbox, SharedMailbox -Properties GrantSendOnBehalfTo) }
+$mailboxes = @(if ($Mailbox) { $Mailbox | ForEach-Object { Get-EXOMailbox -Identity $_ -Properties GrantSendOnBehalfTo } }
+    else { Get-EXOMailbox -ResultSize Unlimited -RecipientTypeDetails UserMailbox, SharedMailbox -Properties GrantSendOnBehalfTo })
 if ($MaxMailboxes -gt 0) { $mailboxes = @($mailboxes | Select-Object -First $MaxMailboxes) }
 if ($mailboxes.Count) { Write-Host "Checking $($mailboxes.Count) mailbox(es)." }
 else { Write-Warning 'No mailboxes were returned, so nothing was checked.' }

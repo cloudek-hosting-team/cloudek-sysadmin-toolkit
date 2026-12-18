@@ -70,7 +70,7 @@ if ($riskyUsers.Count) {
 }
 
 $rows = foreach ($user in $riskyUsers) {
-    $mine = if ($detections.ContainsKey($user.Id)) { @($detections[$user.Id]) } else { @() }
+    $mine = @(if ($detections.ContainsKey($user.Id)) { $detections[$user.Id] })
     $latest = @($mine | Sort-Object DetectedDateTime -Descending)
     $types = ($latest | Group-Object RiskEventType | ForEach-Object { "$($_.Name) x$($_.Count)" }) -join '; '
     $ips = (@($latest | ForEach-Object IPAddress | Where-Object { $_ } | Sort-Object -Unique) | Select-Object -First 5) -join '; '

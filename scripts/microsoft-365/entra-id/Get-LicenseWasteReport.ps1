@@ -100,7 +100,8 @@ $rows = foreach ($user in $users) {
     }
 
     $activity = $user.SignInActivity
-    $dates = if ($activity) { @($activity.LastSignInDateTime, $activity.LastNonInteractiveSignInDateTime, $activity.LastSuccessfulSignInDateTime | Where-Object { $_ }) } else { @() }
+    # @(...) around the if keeps a single date as an array (an if expression unrolls arrays).
+    $dates = @(if ($activity) { $activity.LastSignInDateTime, $activity.LastNonInteractiveSignInDateTime, $activity.LastSuccessfulSignInDateTime | Where-Object { $_ } })
     $last = if ($dates.Count) { ($dates | Sort-Object -Descending)[0] } else { $null }
     $since = if ($last) { $last } else { $user.CreatedDateTime }
     if ($since -and ($now - $since).TotalDays -ge $Days) {
