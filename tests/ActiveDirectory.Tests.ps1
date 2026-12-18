@@ -129,9 +129,11 @@ Describe 'Shared helper' {
     }
     It 'writes HTML and CSV when asked' {
         $rows = @(Write-AdFinding -Area 'A' -Check 'c' -Status 'OK')
-        Export-AdReport -InputObject $rows -Title 'x' -HtmlReport "TestDrive:/r.html" -CsvPath "TestDrive:/r.csv"
-        Test-Path "TestDrive:/r.html" | Should -BeTrue
-        (Import-Csv "TestDrive:/r.csv").Status | Should -Be 'OK'
+        $html = Join-Path $TestDrive 'r.html'
+        $csv = Join-Path $TestDrive 'r.csv'
+        Export-AdReport -InputObject $rows -Title 'x' -HtmlReport $html -CsvPath $csv
+        Test-Path -LiteralPath $html | Should -BeTrue
+        (Import-Csv -LiteralPath $csv).Status | Should -Be 'OK'
     }
     It 'maps operating systems to support status' {
         (Get-AdOsLifecycle -OperatingSystem 'Windows Server 2012 R2 Standard').Status | Should -Be 'CRITICAL'
@@ -220,9 +222,9 @@ Describe 'Security checks' {
                     ) } }
         }
         $rows = @(& "$ad/security/Get-AdDcSyncRights.ps1")
-        ($rows | Where-Object Target -eq 'S-1-5-32-544').Status | Should -Be 'OK'
-        ($rows | Where-Object Target -eq 'S-1-5-21-1-2-3-1105').Status | Should -Be 'CRITICAL'
-        ($rows | Where-Object Target -eq 'S-1-5-21-1-2-3-1106').Status | Should -Be 'INFO'
+        ($rows | Where-Object Detail -like '*(S-1-5-32-544)').Status | Should -Be 'OK'
+        ($rows | Where-Object Detail -like '*(S-1-5-21-1-2-3-1105)').Status | Should -Be 'CRITICAL'
+        ($rows | Where-Object Detail -like '*(S-1-5-21-1-2-3-1106)').Status | Should -Be 'INFO'
     }
     It 'flags write access for Domain Users on AdminSDHolder' {
         Mock Get-ADObject { [pscustomobject]@{ nTSecurityDescriptor = [pscustomobject]@{ Access = @((New-Ace 'S-1-5-21-1-2-3-513' 'GenericAll'), (New-Ace 'S-1-5-11' 'ReadProperty, GenericExecute')) } } } -ParameterFilter { $Identity -like 'CN=AdminSDHolder*' }

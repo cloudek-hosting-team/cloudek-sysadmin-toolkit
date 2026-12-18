@@ -459,7 +459,7 @@ function Export-AdReport {
     }
     if ($HtmlReport) {
         $html = ConvertTo-AdHtmlReport -Title $Title -Section @(@{ Title = $Title; Rows = $rows })
-        Set-Content -LiteralPath $HtmlReport -Value $html -Encoding UTF8
+        Set-Content -LiteralPath $HtmlReport -Value $html -Encoding UTF8 -ErrorAction Stop
         Write-Verbose "HTML report written to $HtmlReport"
     }
 }
