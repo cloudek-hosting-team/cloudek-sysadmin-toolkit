@@ -19,3 +19,7 @@ local.settings.json
 .DS_Store
 .vscode/
 .idea/
+
+# Generated reports
+*.html
+!docs/**/*.html
