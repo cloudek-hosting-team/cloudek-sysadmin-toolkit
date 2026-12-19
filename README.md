@@ -107,6 +107,15 @@ Invoke-CloudekScript -Name Test-HttpSecurityHeaders -Parameters @{ Url = 'https:
 ```
 The module ships the same scripts as this repository. Read a script before you run it: `(Get-CloudekScript <name>).Path`.
 
+## If Windows blocks a script
+
+The scripts are not code-signed. Windows can still stop an unsigned script in two common ways:
+
+- **"File ... cannot be loaded. The file is not digitally signed."** This usually means the file came from a browser download or a ZIP and carries a "Mark of the Web", while your execution policy is `RemoteSigned`. Read the script first, then remove the mark from that file only: `Unblock-File .\script.ps1`. For a whole folder you have already read: `Get-ChildItem -Recurse -Filter *.ps1 | Unblock-File`.
+- **You only want to run it once.** Start a session with a policy that applies to that process only, and nothing else on the machine changes: `powershell -ExecutionPolicy Bypass -File .\script.ps1`.
+
+Files that arrive through `git clone` or `Install-Module` do not carry the mark, so the first case rarely appears there. If your organisation enforces the `AllSigned` policy, unsigned scripts will not run at all. In that case, sign your own reviewed copy with your internal code-signing certificate. Do not lower the policy for the whole machine just to run a script.
+
 ## Our rules
 - **Read-only.** If a script ever needs to change something, it will say so loudly and support `-WhatIf`.
 - **Unreachable means unknown, not safe.** Scripts report failures instead of hiding them.
