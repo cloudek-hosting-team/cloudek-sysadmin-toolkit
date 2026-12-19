@@ -1,6 +1,6 @@
 @{
     RootModule           = 'CloudekSysadminToolkit.psm1'
-    ModuleVersion        = '0.1.0'
+    ModuleVersion        = '0.1.1'
     GUID                 = 'f1818bcd-de9b-4a68-a8dd-636fdacbd940'
     Author               = 'Cloudek Hosting'
     CompanyName          = 'Cloudek Hosting'
@@ -17,8 +17,8 @@
             Tags         = @('ActiveDirectory', 'Microsoft365', 'EntraID', 'Azure', 'WindowsServer', 'IIS', 'DNS', 'Email',
                 'DMARC', 'Security', 'Audit', 'Inventory', 'HealthCheck', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core')
             LicenseUri   = 'https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit/blob/main/LICENSE'
-            ProjectUri   = 'https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit'
-            ReleaseNotes = 'https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit/releases'
+            ProjectUri   = 'https://www.cloudekhosting.com/tools.html'
+            ReleaseNotes = '0.1.1: project site and source links updated. Source and release history: https://github.com/cloudek-hosting-team/cloudek-sysadmin-toolkit/releases. The scripts are read-only and tested against stubbed cmdlets; try them in a lab first.'
         }
     }
     HelpInfoURI          = 'https://www.cloudekhosting.com/tools.html'
